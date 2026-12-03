@@ -344,6 +344,17 @@ entries:
     version: 0.2.0
   kubevirt:
   - apiVersion: v2
+    appVersion: 1.8.4
+    created: "2026-12-01T16:02:48.093844+02:00"
+    description: A Helm chart for KubeVirt
+    digest: 4875341511d7905263837735b526386c131e7272d765db413c697a8c6023ef19
+    icon: https://raw.githubusercontent.com/cncf/artwork/main/projects/kubevirt/icon/color/kubevirt-icon-color.svg
+    name: kubevirt
+    type: application
+    urls:
+    - assets/kubevirt/kubevirt-0.8.1.tgz
+    version: 0.8.1
+  - apiVersion: v2
     appVersion: 1.8.3
     created: "2026-08-12T19:35:30.660192+03:00"
     description: A Helm chart for KubeVirt
