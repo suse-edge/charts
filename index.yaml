@@ -180,6 +180,17 @@ entries:
     version: 0.1.0
   cdi:
   - apiVersion: v2
+    appVersion: 1.66.1
+    created: "2026-12-15T14:10:43.103893+02:00"
+    description: A Helm chart for Containerized Data Importer (CDI)
+    digest: 330f6ea68e8ad69ab9d4114ff194928b44840d22183928e4ddef34022cd4c94e
+    icon: https://raw.githubusercontent.com/cncf/artwork/main/projects/kubevirt/icon/color/kubevirt-icon-color.svg
+    name: cdi
+    type: application
+    urls:
+    - assets/cdi/cdi-0.9.0.tgz
+    version: 0.9.0
+  - apiVersion: v2
     appVersion: 1.65.0
     created: "2026-08-12T19:08:18.530579+03:00"
     description: A Helm chart for Containerized Data Importer (CDI)
@@ -343,6 +354,17 @@ entries:
     - assets/endpoint-copier-operator/endpoint-copier-operator-0.2.0.tgz
     version: 0.2.0
   kubevirt:
+  - apiVersion: v2
+    appVersion: 1.9.1
+    created: "2026-12-15T14:10:44.466253+02:00"
+    description: A Helm chart for KubeVirt
+    digest: cc18798f1899a67b5d2159242174d94eb9f2db052b00d8797dedff1531d7a82f
+    icon: https://raw.githubusercontent.com/cncf/artwork/main/projects/kubevirt/icon/color/kubevirt-icon-color.svg
+    name: kubevirt
+    type: application
+    urls:
+    - assets/kubevirt/kubevirt-0.9.0.tgz
+    version: 0.9.0
   - apiVersion: v2
     appVersion: 1.8.4
     created: "2026-12-01T16:02:48.093844+02:00"
