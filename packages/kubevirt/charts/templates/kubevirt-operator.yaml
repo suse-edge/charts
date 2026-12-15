@@ -54,6 +54,7 @@ rules:
       - kubevirt-virt-handler-server-certs
       - kubevirt-virt-handler-migration-client-certs
       - kubevirt-virt-handler-vsock-client-certs
+      - kubevirt-virt-handler-monitoring-client-certs
       - kubevirt-operator-certs
       - kubevirt-virt-api-certs
       - kubevirt-controller-certs
@@ -755,6 +756,14 @@ rules:
       - delete
       - patch
   - apiGroups:
+      - template.kubevirt.io
+    resources:
+      - virtualmachinetemplates
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
       - pool.kubevirt.io
     resources:
       - virtualmachinepools
@@ -919,7 +928,6 @@ rules:
       - virtualmachineinstances
     verbs:
       - update
-      - patch
       - list
       - watch
   - apiGroups:
@@ -980,11 +988,13 @@ rules:
       - watch
       - patch
   - apiGroups:
-      - apps
+      - plugin.kubevirt.io
     resources:
-      - controllerrevisions
+      - plugins
     verbs:
       - get
+      - list
+      - watch
   - apiGroups:
       - export.kubevirt.io
     resources:
@@ -1171,6 +1181,19 @@ rules:
       - watch
       - deletecollection
   - apiGroups:
+      - plugin.kubevirt.io
+    resources:
+      - plugins
+    verbs:
+      - get
+      - delete
+      - create
+      - update
+      - patch
+      - list
+      - watch
+      - deletecollection
+  - apiGroups:
       - export.kubevirt.io
     resources:
       - virtualmachineexports
@@ -1507,6 +1530,14 @@ rules:
       - list
       - watch
   - apiGroups:
+      - plugin.kubevirt.io
+    resources:
+      - plugins
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
       - instancetype.kubevirt.io
     resources:
       - virtualmachineclusterinstancetypes
@@ -1607,6 +1638,10 @@ spec:
                   fieldPath: metadata.annotations['olm.targetNamespaces']
             - name: KUBEVIRT_VERSION
               value: {{ .Values.operator.version }}
+            - name: VIRT_TEMPLATE_APISERVER_IMAGE
+              value: {{ dir .Values.operator.image }}/virt-template-apiserver:{{ .Values.virtTemplate.version }}
+            - name: VIRT_TEMPLATE_CONTROLLER_IMAGE
+              value: {{ dir .Values.operator.image }}/virt-template-controller:{{ .Values.virtTemplate.version }}
           image: {{ .Values.operator.image }}:{{ .Values.operator.version }}
           imagePullPolicy: {{ .Values.operator.pullPolicy }}
           livenessProbe:
