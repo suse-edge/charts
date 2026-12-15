@@ -1,6 +1,6 @@
 operator:
   image: registry.suse.com/suse/sles/16.0/virt-operator
-  version: 1.8.4
+  version: 1.9.1
   replicas: 2
   pullPolicy: IfNotPresent
   affinity:
@@ -19,6 +19,13 @@ operator:
     requests:
       cpu: 10m
       memory: 450Mi
+
+# The virt-template components (VirtualMachineTemplate) the operator deploys since 1.9. virt-operator names their
+# images after the upstream ones (quay.io/kubevirt/virt-template-*:vX.Y.Z), with only the registry replaced, but the
+# SUSE built images, next to the operator image, are tagged without the v: they are set explicitly. The version is
+# the virt-template release the kubevirt release is built against (hack/virt-template/default.sh upstream).
+virtTemplate:
+  version: 0.2.3
 
 kubevirt:
   # Extra annotations for KubeVirt CR.

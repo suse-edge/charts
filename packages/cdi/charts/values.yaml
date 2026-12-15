@@ -1,5 +1,5 @@
 deployment:
-  version: 1.65.0
+  version: 1.66.1
   operatorImage: registry.suse.com/suse/sles/16.0/cdi-operator
   controllerImage: registry.suse.com/suse/sles/16.0/cdi-controller
   importerImage: registry.suse.com/suse/sles/16.0/cdi-importer
